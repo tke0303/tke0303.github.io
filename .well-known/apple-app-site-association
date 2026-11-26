@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["3DJX8RJQDR.com.tke0303.KoudenchoApp"],
+        "components": [
+          { "/": "/koudencho/r/*", "comment": "香典帳: リンクとQRで記録を受け取る" },
+          { "/": "/koudencho/r", "comment": "香典帳: 末尾の / が無い場合" }
+        ]
+      }
+    ]
+  }
+}

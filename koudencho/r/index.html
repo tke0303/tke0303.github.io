@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>香典帳 記録の受け取り</title>
+<style>
+  :root { --bg: #f6f2ec; --card: #ffffff; --text: #1d1d1f; --sub: #55585c; --accent: #2e3d63; --line: #e2ddd5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1c1c1e; --card: #2c2c2e; --text: #f2f2f7; --sub: #c7c7cc; --accent: #8fa3d6; --line: #3a3a3c; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 48px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+    font-size: 22px; line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 30px; line-height: 1.4; margin: 8px 0 24px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+  h2 { font-size: 24px; margin: 0 0 8px; }
+  p { margin: 0 0 16px; }
+  .button {
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    font-size: 24px; font-weight: 700; padding: 18px 12px; border-radius: 14px;
+  }
+  .primary { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .primary { color: #111; } }
+  .secondary { border: 2px solid var(--accent); color: var(--accent); background: transparent; }
+  .note { font-size: 19px; color: var(--sub); }
+  .error { display: none; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>香典帳の記録を受け取る</h1>
+
+  <section id="open-section">
+    <h2>香典帳が入っている方</h2>
+    <p>下のボタンを押すと、香典帳が開きます。</p>
+    <a id="open-button" class="button primary" href="#">香典帳で開く</a>
+  </section>
+
+  <section id="error-section" class="error">
+    <h2>リンクが途中で切れているようです</h2>
+    <p>渡してくれた方に、もう一度リンクを送ってもらってください。</p>
+  </section>
+
+  <section>
+    <h2>香典帳が入っていない方</h2>
+    <p>香典帳を入れてから、<span class="nowrap">もう一度</span>リンクを押してください。</p>
+    <a class="button secondary" href="https://apps.apple.com/app/id6781611335">App Store で香典帳を入れる</a>
+  </section>
+
+  <p class="note">このリンクは、送られてから7日間使えます。1回受け取られると使えなくなります。</p>
+  <p class="note">このページは、記録の中身を読み取ったり、どこかへ送ったりしません。</p>
+</main>
+<script>
+  // リンクの # の後ろ（置き場の ID と鍵）は、このページの中だけで扱う。サーバーには送られない。
+  // 形: <22文字の ID>.<43文字の鍵>（どちらも base64url）
+  (function () {
+    var fragment = window.location.hash.replace(/^#/, "");
+    var valid = /^[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{43}$/.test(fragment);
+    if (valid) {
+      document.getElementById("open-button").setAttribute("href", "koudencho://r#" + fragment);
+    } else {
+      document.getElementById("open-section").style.display = "none";
+      document.getElementById("error-section").style.display = "block";
+    }
+  })();
+</script>
+</body>
+</html>
