@@ -32,6 +32,8 @@
   .secondary { border: 2px solid var(--accent); color: var(--accent); background: transparent; }
   .note { font-size: 19px; color: var(--sub); }
   .error { display: none; }
+  .callout { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .callout p { margin-bottom: 12px; }
   .nowrap { white-space: nowrap; }
 </style>
 </head>
@@ -43,6 +45,11 @@
     <h2>香典帳が入っている方</h2>
     <p>下のボタンを押すと、香典帳が開きます。</p>
     <a id="open-button" class="button primary" href="#">香典帳で開く</a>
+    <div class="callout">
+      <p><strong>「開けませんでした」と出たときは</strong></p>
+      <p>香典帳が古いままかもしれません。App Store で香典帳を<strong>最新版に更新</strong>してから、もう一度「香典帳で開く」を押してください。</p>
+      <a class="button secondary" href="https://apps.apple.com/app/id6781611335">App Store で香典帳を更新する</a>
+    </div>
   </section>
 
   <section id="error-section" class="error">
